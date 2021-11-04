@@ -2,6 +2,9 @@
 Welcome to the NEON-Integrated-Model wiki! This wiki entails the documentation behind the NEON Integrated model.
 This model replicates the Dutch energy system. Users can simulate and investigate different transition pathways towards a renewable energy system in 2050.
 
+The model has been made in the context of the [NEON Research](www.neonresearch.nl) program at the [Eindhoven University of Technology](www.tue.nl/en).
+For further questions get in contact with [Naud Loomans](https://research.tue.nl/nl/persons/naud-loomans)
+
 ## Model Goal
 The goal of the model is to get an improved overview of the energy transition, to inform researchers and decision makers in getting towards a sustainable energy system. This is done in three key points
 1. Sector-coupling - coupling all demand sectors and generation types across domains (built environment, transport, industry and agriculture) and energy carriers (heat, electricity and (e-)fuels).
