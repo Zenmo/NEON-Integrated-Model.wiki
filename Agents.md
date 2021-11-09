@@ -5,7 +5,7 @@ The model has an agent-based structure. This means that all energy demand and su
 | **Agent type** | **Agent population**  | **Agent classification**   | **Agent role**  | **Agent description** |
 |---|---|---|---|---|
 | [Main](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents/_edit#main) | - | environment | - | main environment other agents live in |
-| PowerPlant | - | - | - | general power plant others inherit from |
+| [PowerPlant](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#powerplant) | - | - | - | general power plant others inherit from |
 | GasPowerPlant | gasPowerPlants | technological object | electricity and supply  | gas power plant generating electricity and heat |
 | CoalPowerPlant | coalPowerPlants | technological object | electricity and heat supply  | coal power plant generating electricity and heat |
 | NuclearPowerPlant | nuclearPowerPlants | technological object | electricity supply  | nuclear power plant generating electricity and heat |
