@@ -53,3 +53,43 @@ The following parameters are defined forall power plants, originating from the e
 | secondaryFuelPercentage | percentage of secondary fuel used |
 | tertiaryFuel | tertiary fuel used |
 | tertiaryFuelPecentage | percentage of tertiary fuel used |
+
+All agents inheriting from the PowerPlant type are structured underneath.
+
+***
+
+### GasPowerPlants
+Gas power plants include all current gas power plants in the Netherlands.
+In general these power plants hold to the parameters in the [PowerPlant](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#powerplant) agent. Specific options are described here.
+Technology options within gas power plants are:
+
+| **Technology options** | **Fuel** | **Description** |
+|---|---|---|
+| Conventional | Natural gas | Conventional gas turbine |
+| OCGT | Natural gas | Open cycle gas turbine, or ordinary gas turbine. Less efficient but cheaper to use, start up and operate than CCGT. Can be used as gas peaker |
+|CCGT | Natural gas | Closed cycle gas turbine. More efficient but also more expensive to build and less flexible in operation |
+
+Other important parameters for Gas turbines are:
+* Fuel, as gas turbines could be used for green gas combustion, or be retrofitted for hydrogen combustion.
+* CHP, gas power plants can be connected to district heating, making them a CHP and giving them a 'Must-run' status in the Merit-order if heat is required
+
+
+***
+
+### NuclearPowerPlants
+Nuclear power plants include the single nuclear power plant currently operating in the Netherlands, and 9GW of expansion as described in Dutch [policy studies](https://www.rijksoverheid.nl/documenten/rapporten/2020/03/09/systeemeffecten-van-nucleaire-centrales-in-klimaatneutrale-energiescenarios-2050).
+In general these power plants hold to the parameters in the [PowerPlant](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#powerplant) agent. Specific options are described here.
+Technology options within gas power plants are:
+
+| **Technology options** | **Fuel** | **Description** |
+|---|---|---|
+| Conventional | Natural gas | Conventional gas turbine |
+| OCGT | Natural gas | Open cycle gas turbine, or ordinary gas turbine. Less efficient but cheaper to use, start up and operate than CCGT. Can be used as gas peaker |
+|CCGT | Natural gas | Closed cycle gas turbine. More efficient but also more expensive to build and less flexible in operation |
+
+Other important parameters for Gas turbines are:
+* Fuel, as gas turbines could be used for green gas combustion, or be retrofitted for hydrogen combustion.
+* CHP, gas power plants can be connected to district heating, making them a CHP and giving them a 'Must-run' status in the Merit-order if heat is required
+
+
+***
