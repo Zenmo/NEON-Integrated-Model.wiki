@@ -6,9 +6,9 @@ The model has an agent-based structure. This means that all energy demand and su
 |---|---|---|---|---|
 | [Main](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents/_edit#main) | - | environment | - | main environment other agents live in |
 | [PowerPlant](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#powerplant) | - | - | - | general power plant others inherit from |
-| GasPowerPlant | gasPowerPlants | technological object | electricity and supply  | gas power plant generating electricity and heat |
-| CoalPowerPlant | coalPowerPlants | technological object | electricity and heat supply  | coal power plant generating electricity and heat |
-| NuclearPowerPlant | nuclearPowerPlants | technological object | electricity supply  | nuclear power plant generating electricity and heat |
+| [GasPowerPlant](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#gaspowerplant) | gasPowerPlants | technological object | electricity and supply  | gas power plant generating electricity and heat |
+| [CoalPowerPlant](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#coalpowerplant) | coalPowerPlants | technological object | electricity and heat supply  | coal power plant generating electricity and heat |
+| [NuclearPowerPlant](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#nuclearpowerplant) | nuclearPowerPlants | technological object | electricity supply  | nuclear power plant generating electricity and heat |
 | PVSystem | pVSystems| technological object | electricity supply  | PV system generating electricity |
 | WindFarm | windFarms| technological object | electricity supply  | wind farm generating electricity |
 | HydroPowerPlant | hydroPowerPlants | technological object | electricity supply  | hydro power plant generating electricity |
@@ -28,7 +28,11 @@ The main agent is a computational agent in AnyLogic which can be seen as the env
 ## PowerPlant
 Power plants are the '_parent_' (see [this page on agent inheritance](https://anylogic.help/anylogic/agentbased/inheritance.html)) agent type defining similar characteristics for all power plants. Note this is just a type, the actual populations are defined on a specific type of power plants to enable more detailed energy system modelling. The parent agent type is a way to model general aspects of all types which inherit from the general parent type.
 
-The following parameters are defined forall power plants, originating from the excel [Power plants NL.xlsx](https://github.com/ZEnMo/NEON-Integrated-Model/blob/main/Data/Power%20plants%20NL.xlsx). The data was obtained from combining databases by the grid operetor [TenneT](https://www.tennet.org/bedrijfsvoering/ExporteerData.aspx), [WRI's Global Power Plant Database](https://datasets.wri.org/dataset/globalpowerplantdatabase), and a review of Dutch power plant operators. See the source in the excle or the data tab in the Wiki for a further description.
+Power plants have two types of input data. The first is a list of current, plannend and potential power plants in the Netherlands of all sorts. These define exact capacity, location and other power plant specific data. For this see the excel [Power plants NL.xlsx](https://github.com/ZEnMo/NEON-Integrated-Model/blob/main/Data/Power%20plants%20NL.xlsx). The data was obtained from combining databases by the grid operetor [TenneT](https://www.tennet.org/bedrijfsvoering/ExporteerData.aspx), [WRI's Global Power Plant Database](https://datasets.wri.org/dataset/globalpowerplantdatabase), and a review of Dutch power plant operators. See the source in the excel or the data tab in the Wiki for a further description. 
+Each row in the table will generate an agent in the model. The agent will be of the corresponding type (e.g. nuclearPowerPlant or windFarm) and posses the attributes of the power plant as stated in the power plant list. The table underneath shows all relevant parameters originating from these power plants.
+
+The second type of input data is technology specific. Each technology has it's own operation, installation and maintaince costs and characteristics. This list is matched to a specific power plant on basis of technology, meaning that each power plant of a specific type has the same costs, efficiency and other technology specific characteristics. See the [Technology Characteristics file](https://github.com/ZEnMo/NEON-Integrated-Model/blob/main/Data/Technology%20Characteristics.xlsx).
+
 
 
 | **Parameter name** | **Description** |
@@ -56,9 +60,10 @@ The following parameters are defined forall power plants, originating from the e
 
 All agents inheriting from the PowerPlant type are structured underneath.
 
+
 ***
 
-### GasPowerPlants
+### GasPowerPlant
 Gas power plants include all current gas power plants in the Netherlands.
 In general these power plants hold to the parameters in the [PowerPlant](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#powerplant) agent. Specific options are described here.
 Technology options within gas power plants are:
@@ -72,24 +77,43 @@ Technology options within gas power plants are:
 Other important parameters for Gas turbines are:
 * Fuel, as gas turbines could be used for green gas combustion, or be retrofitted for hydrogen combustion.
 * CHP, gas power plants can be connected to district heating, making them a CHP and giving them a 'Must-run' status in the Merit-order if heat is required
+* CCS: gas power plants can be used in combination with carbon capture and storage (CCS).
 
+
+***
+
+### CoalPowerPlant
+Coal power plants include all current gas power plants in the Netherlands.
+In general these power plants hold to the parameters in the [PowerPlant](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#powerplant) agent. Specific options are described here.
+Technology options within coal power plants are:
+
+| **Technology options** | **Fuel** | **Description** |
+|---|---|---|
+| Pulverized| Coal or biomass | Relatively modern and clear supercritical pulverized coal power plant |
+| Conventional | Coal or biomass | Old fashioned coal power plant. The last (Hemweg) decommissioned in 2019 in the Netherlands |
+
+
+Other important parameters for Gas turbines are:
+* Fuel: many coal plants are suitable for co-firing of woody biomass (pellets).
+* CHP: coal power plants can be connected to district heating, making them a CHP and giving them a 'Must-run' status in the Merit-order if heat is required
+* CCS: coal power plants can be used in combination with carbon capture and storage (CCS).
+
+
+***
 
 ***
 
 ### NuclearPowerPlants
 Nuclear power plants include the single nuclear power plant currently operating in the Netherlands, and 9GW of expansion as described in Dutch [policy studies](https://www.rijksoverheid.nl/documenten/rapporten/2020/03/09/systeemeffecten-van-nucleaire-centrales-in-klimaatneutrale-energiescenarios-2050).
 In general these power plants hold to the parameters in the [PowerPlant](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#powerplant) agent. Specific options are described here.
-Technology options within gas power plants are:
+Technology options within nuclear power plants are:
 
 | **Technology options** | **Fuel** | **Description** |
 |---|---|---|
-| Conventional | Natural gas | Conventional gas turbine |
-| OCGT | Natural gas | Open cycle gas turbine, or ordinary gas turbine. Less efficient but cheaper to use, start up and operate than CCGT. Can be used as gas peaker |
-|CCGT | Natural gas | Closed cycle gas turbine. More efficient but also more expensive to build and less flexible in operation |
+| 2nd gen | Uranium | Generation II nuclear reactors are relatively old nuclear reactors. The only running Dutch nuclear reactor is of this type  |
+| 3th gen | Uranium | Generation III nuclear reactors are the most modern currently build |
 
-Other important parameters for Gas turbines are:
-* Fuel, as gas turbines could be used for green gas combustion, or be retrofitted for hydrogen combustion.
-* CHP, gas power plants can be connected to district heating, making them a CHP and giving them a 'Must-run' status in the Merit-order if heat is required
+Future solutions such as small modular reactors (SMR) Generation IV, nuclear fusion or thorium are not in scope. 
 
 
 ***
