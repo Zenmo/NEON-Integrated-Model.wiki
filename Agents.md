@@ -16,7 +16,7 @@ The model has an agent-based structure. This means that all energy demand and su
 | BiomassCHP | biomassCHPs | technological object | electricity and heat supply  | Biomass combined heat and power plant |
 | BiomassDigestionPlant | biomassDigestionPlants | technological object | electricity, heat and biogas supply  | Biomass digestion plant |
 | BiomassGasificationPlant | biomassGasificationPlants | technological object | electricity, heat and biogas supply  | Biomass gasification plant |
-| Province | provinces | placeholder | electricity demand | geograhpic area with heat, fuel and electricity demand |
+| [Province](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#province) | provinces | placeholder | electricity demand | geograhpic area with heat, fuel and electricity demand |
 
 ***
 
