@@ -99,7 +99,6 @@ Other important parameters for Gas turbines are:
 * CCS: coal power plants can be used in combination with carbon capture and storage (CCS).
 
 
-***
 
 ***
 
@@ -117,3 +116,8 @@ Future solutions such as small modular reactors (SMR) Generation IV, nuclear fus
 
 
 ***
+
+### Province
+Provinces are the placeholder agents describing demand profiles and are used to generate local energy balances as a proxy to local transformer loads. The provincial level is chosen as it alligns to the high-voltage grid and has detailed energy consumption statistics. Annual energy demand per province and other provincial statistics and characteristics are detailed [here](https://github.com/ZEnMo/NEON-Integrated-Model/blob/main/Data/SectoralElectricityDemand_Provincies_2017.xlsx), with [CBS](https://www.cbs.nl/) and [Klimaatmonitor](https://klimaatmonitor.databank.nl/jive) as main data sources.
+
+More detailed modelling of demand subsectors (instead of province as a placeholder) will be done in future versions of the model.
