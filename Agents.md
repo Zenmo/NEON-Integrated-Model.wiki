@@ -121,3 +121,10 @@ Future solutions such as small modular reactors (SMR) Generation IV, nuclear fus
 Provinces are the placeholder agents describing demand profiles and are used to generate local energy balances as a proxy to local transformer loads. The provincial level is chosen as it alligns to the high-voltage grid and has detailed energy consumption statistics. Annual energy demand per province and other provincial statistics and characteristics are detailed [here](https://github.com/ZEnMo/NEON-Integrated-Model/blob/main/Data/SectoralElectricityDemand_Provincies_2017.xlsx), with [CBS](https://www.cbs.nl/) and [Klimaatmonitor](https://klimaatmonitor.databank.nl/jive) as main data sources.
 
 More detailed modelling of demand subsectors (instead of province as a placeholder) will be done in future versions of the model.
+
+
+
+### Batteries
+A representative subset of 500 battery agents is created, each representing a 100MWh/50MW battery. Modular batteries are required as the optimization algorithm used can only with a maximum charging power. Batteries either charge, discharge or maintain idle based on market imbalance and additional costs of charging (additionalChargingCosts). Each of the batteries creates a daily optimal charge schedule, aimed at reducing the mismatch between intermittent renewables and fixed demand. 
+
+Batteries are used in the dayAheadElectric
