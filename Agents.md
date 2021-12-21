@@ -17,7 +17,10 @@ The model has an agent-based structure. This means that all energy demand and su
 | BiomassDigestionPlant | biomassDigestionPlants | technological object | electricity, heat and biogas supply  | Biomass digestion plant |
 | BiomassGasificationPlant | biomassGasificationPlants | technological object | electricity, heat and biogas supply  | Biomass gasification plant |
 | [Province](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#province) | provinces | placeholder | electricity demand | geograhpic area with heat, fuel and electricity demand |
-| [Battery](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#batteries) | batteries | standardized technological object | electricity balancing | battery aimed at balancing demand and supply at the spotmarket |
+| [Battery](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#battery) | batteries | standardized technological object | electricity balancing | battery aimed at balancing demand and supply at the spotmarket |
+| [Electrolyzer](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#electrolyzer) | electrolyzers | standardized technological object | electricity balancing and power-to-gas | part of hydrogen storage aimed at balancing the electricity market |
+| [FuelCell](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#fuelcell) | fuelCells| standardized technological object | electricity balancing | part of hydrogen storage aimed at balancing the electricity market |
+| [HydrogenStorage](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#hydrogenstorage) | hydrogenStorages| standardized technological object | electricity balancing | part of hydrogen storage aimed at balancing the electricity market |
 
 ***
 
@@ -103,7 +106,7 @@ Other important parameters for Gas turbines are:
 
 ***
 
-### NuclearPowerPlants
+### NuclearPowerPlant
 Nuclear power plants include the single nuclear power plant currently operating in the Netherlands, and 9GW of expansion as described in Dutch [policy studies](https://www.rijksoverheid.nl/documenten/rapporten/2020/03/09/systeemeffecten-van-nucleaire-centrales-in-klimaatneutrale-energiescenarios-2050).
 In general these power plants hold to the parameters in the [PowerPlant](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#powerplant) agent. Specific options are described here.
 Technology options within nuclear power plants are:
@@ -124,8 +127,28 @@ Provinces are the placeholder agents describing demand profiles and are used to 
 More detailed modelling of demand subsectors (instead of province as a placeholder) will be done in future versions of the model.
 
 
+***
 
-### Batteries
+### Battery
 A representative subset of 500 battery agents is created, each representing a 100MWh/50MW battery. Modular batteries are required as the optimization algorithm used can only with a maximum charging power. Batteries either charge, discharge or maintain idle based on market imbalance and additional costs of charging (additionalChargingCosts). Each of the batteries creates a daily optimal charge schedule, aimed at reducing the mismatch between intermittent renewables and fixed demand. 
 
-Batteries are used in the dayAheadElectric
+
+***
+
+### Electrolyzer
+A representative subset of electrolyzers. Connected to a specific hydrogen storage or consumption facility.
+
+
+***
+
+### FuelCell
+Stationary fuel cells used for generating power with hydrogen. Connected to a specific hydrogen storage or electrolyzer facility.
+
+
+***
+
+### HydrogenStorage
+Hydrogen storage location, either in underground salt caverns or depleted gas fields, or above ground steel tanks.
+
+
+***
