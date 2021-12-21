@@ -18,9 +18,8 @@ The model has an agent-based structure. This means that all energy demand and su
 | BiomassGasificationPlant | biomassGasificationPlants | technological object | electricity, heat and biogas supply  | Biomass gasification plant |
 | [Province](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#province) | provinces | placeholder | electricity demand | geograhpic area with heat, fuel and electricity demand |
 | [Battery](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#battery) | batteries | standardized technological object | electricity balancing | battery aimed at balancing demand and supply at the spotmarket |
-| [Electrolyzer](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#electrolyzer) | electrolyzers | standardized technological object | electricity balancing and power-to-gas | part of hydrogen storage aimed at balancing the electricity market |
 | [FuelCell](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#fuelcell) | fuelCells| standardized technological object | electricity balancing | part of hydrogen storage aimed at balancing the electricity market |
-| [HydrogenStorage](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#hydrogenstorage) | hydrogenStorages| standardized technological object | electricity balancing | part of hydrogen storage aimed at balancing the electricity market |
+| [HydrogenStoragePlant](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#hydrogenstorageplant) | hydrogenStoragePlants| standardized placeholder technological object | electricity balancing | hydrogen storage aimed at balancing the electricity market, currently just a single facility, in future updates seperate electrolyzer, storage and fuel cell/power plant agents |
 
 ***
 
@@ -135,20 +134,8 @@ A representative subset of 500 battery agents is created, each representing a 10
 
 ***
 
-### Electrolyzer
-A representative subset of electrolyzers. Connected to a specific hydrogen storage or consumption facility.
-
-
-***
-
-### FuelCell
-Stationary fuel cells used for generating power with hydrogen. Connected to a specific hydrogen storage or electrolyzer facility.
-
-
-***
-
-### HydrogenStorage
-Hydrogen storage location, either in underground salt caverns or depleted gas fields, or above ground steel tanks.
+### HydrogenStoragePlant
+One single plant comprising an electrolyzer, storage and stationary fuel cell. Future updates of the model will include the seperate components in more detail as individual entities within the energy markets.
 
 
 ***
