@@ -17,7 +17,7 @@ The model has an agent-based structure. This means that all energy demand and su
 | BiomassDigestionPlant | biomassDigestionPlants | technological object | electricity, heat and biogas supply  | Biomass digestion plant |
 | BiomassGasificationPlant | biomassGasificationPlants | technological object | electricity, heat and biogas supply  | Biomass gasification plant |
 | [Province](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#province) | provinces | placeholder | electricity demand | geograhpic area with heat, fuel and electricity demand |
-| [Battery] (https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#batteries) | batteries | standardized technological object | electricity balancing | battery aimed at balancing demand and supply at the spotmarket |
+| [Battery](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#batteries) | batteries | standardized technological object | electricity balancing | battery aimed at balancing demand and supply at the spotmarket |
 
 ***
 
