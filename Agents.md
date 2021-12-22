@@ -20,6 +20,7 @@ The model has an agent-based structure. This means that all energy demand and su
 | [Battery](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#battery) | batteries | standardized technological object | electricity balancing | battery aimed at balancing demand and supply at the spotmarket |
 | [FuelCell](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#fuelcell) | fuelCells| standardized technological object | electricity balancing | part of hydrogen storage aimed at balancing the electricity market |
 | [HydrogenStoragePlant](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#hydrogenstorageplant) | hydrogenStoragePlants| standardized placeholder technological object | electricity balancing | hydrogen storage aimed at balancing the electricity market, currently just a single facility, in future updates seperate electrolyzer, storage and fuel cell/power plant agents |
+| [Interconnectors](https://github.com/ZEnMo/NEON-Integrated-Model/wiki/Agents#interconnectors) | interconnectors | single agent representing multiple interconnectors | electricity market| interconnection capacity used in electricity market calculations |
 
 ***
 
@@ -139,3 +140,6 @@ One single plant comprising an electrolyzer, storage and stationary fuel cell. F
 
 
 ***
+
+### Interconnectors
+Single agent representing all interconnectors from the Netherlands to neighboring countries. Agent is used in the spotmarket calculations to export residual supply in cases of surplus or import in cases of demand when import is cheaper than own production. Based on fixed price [time series for 2017](https://github.com/ZEnMo/NEON-Integrated-Model/blob/main/Data/ElectricityPrices2017NL-DE-BE.xlsx). Updating this to dynamic prices is work in progress.
